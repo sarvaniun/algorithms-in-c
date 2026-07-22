@@ -1,0 +1,11 @@
+ALGORITHM Median(A[0..n-1])
+    //finds the median element in the given list after presorting
+    //Input: list of n elements
+    //Output: returns the median element
+
+    sort the given list A using merge sort or quick sort (theta(n log n))
+
+    if(n % 2 != 0) then 
+        return A[n/2]
+    else 
+        return (A[n/2-1]+A[n/2])/2

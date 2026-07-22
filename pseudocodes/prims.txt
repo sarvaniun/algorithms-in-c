@@ -1,0 +1,11 @@
+ALGORITHM Prims(G)
+    VT <- {v0} //put first vertex in the tree
+    ET <- emptyset //no edge is selected or put in the tree as of now
+    for i <-1 to |V|-1 //we start from 1 since v0 has alr been put in the tree
+        //maintain the vertices not in the tree with the nearest distance from any vertex in the tree, and also from which vertex that is
+        //like if in the tree the vertices are A, B; and for C, the nearest distance is from B, then store it like C(4, B), for example. 
+
+        find minimum edge e* = {v*, u*} among all edges (v, u) such that v is in VT and u is in V-VT 
+        VT <- VT union u* // if B->S ur adding, that implies B was alr in the VT, S is not, so add that to VT since now that edge is there, vertex is also there.
+        ET <- ET union e*
+    return ET

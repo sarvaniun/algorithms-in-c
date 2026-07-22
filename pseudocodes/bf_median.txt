@@ -1,0 +1,12 @@
+ALGORITHM Median(A[0..n-1])
+    //finds the median of the given list using brute force ADT
+    //Input: unsorted list of n elements
+    //Output: returns the median element value
+
+    for i<-0 to n-1
+        key <- A[i]
+        ls <- 0
+        for j<0 to n-1
+            if(A[j] < key) then 
+                ls++
+        if(ls = n/2) return key

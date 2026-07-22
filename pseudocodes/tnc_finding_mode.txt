@@ -1,0 +1,22 @@
+ALGORITHM FindingMode(A[0..n-1])
+    //finds the most frequently occuring element (mode) in the given list after presorting
+    //Input: List of n elements
+    //Output: Returns the mode 
+
+    sort the given list A using merge sort or quick sort (theta(n log n))
+
+    mv <- 0
+    mf <- 0
+
+    i<-0 //to keep track of unique element pos 
+    
+    while(i <= n-1) do
+        rv <- A[i]
+        rl <- 1
+        while( (i+rl) <= n-1 and A[i+rl] = A[i])
+            rl++
+        if(rl > mf) then 
+            mv <- rv
+            mf <- rl
+        i <- i+rl
+    return mv

@@ -1,0 +1,19 @@
+ALGORITHM Searching(A[0..n-1], key)
+    //Searches for a given element in the given array after presorting (Transform and Conquer Strategy I - Instance Simplification)
+    //Input: Unsorted List of n orderable elements, a key k to search for in the given List
+    //Output: Returns -1 if not found, else the index of the key if found
+
+    sort the list A using merge sort or quick sort (theta(n log n))
+    low <- 0
+    high <- n-1
+
+    while(low <= high) do
+        mid <- (low+high)/2
+        
+        if(A[mid] = key) then return mid
+        else if(A[mid] > key) then 
+            high <- mid-1
+        else if(A[mid] < key) then
+            low <- mid+1
+    
+    return -1

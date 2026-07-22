@@ -1,0 +1,16 @@
+ALGORITHM heapTopDown(H[1..n])
+    //converts the given list of elements into a heap using a top down approach
+    //Input: A list of orderable elements H[1..n]
+    //Output: A heap H[1..n]
+    
+    for c<-2 to n
+        p <-c/2
+        curr <- c
+        while (p >= 1 and H[p] < H[curr]) //if parent exists (p >=1) and if parent is lesser than child
+            swap(H[p], H[curr]) //then swap the parent and the child
+            curr<-p //move to the parent index node
+            p<-curr/2 //find it's parent
+            //repeat the same thing till either there is no parent to the curr child (u reached the root) or till parent is greater than the child so no swap needed
+        //here when u come out of the while loop, insert the next element from the array into the heap. 
+        //find it's parent (as given above as p<-c/2)
+        //make c the current node (as given above as curr <- c)

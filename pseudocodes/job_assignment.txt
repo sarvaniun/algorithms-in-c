@@ -1,0 +1,19 @@
+ALGORITHM Job_assignment_problem(C[0...n-1][0...n-1])
+    //finds the person-job pair such that the cost is minimum 
+    //i/p: cost matrix with rows as persons and columns as jobs, each entry consisting of cost for the person-job pair
+    //o/p: minimum cost and the job sequence for fixed persons p1, p2, ...., pn 
+    //constraint - once a job is given to a person, no other person can take up the same job and the same person cannot take up any other job
+
+    P[0...n-1] = {0,1,2,3,...,n-1} //here we dont have any start city or end city sort of thing like in TSP
+    J[0...n-1] = {0}
+    mincost<-infinity 
+    do
+        cost<-0
+        for i<-0 to n-1
+            cost<-cost+C[i, P[i]] 
+        if(cost < mincost) then
+            mincost<-cost
+            for i<-0 to n-1
+                J[i] = P[i]
+    while(getPermutation(P))
+    return (J, mincost)

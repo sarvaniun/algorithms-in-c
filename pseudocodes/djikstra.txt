@@ -1,0 +1,15 @@
+ALGORITHM Djikstra(G)
+    Initialise(Q) //init priority queue (maintain all vertices in a priority queue)
+    //if heap then log V, else if array, then V units 
+    for every vertex v in V
+        d_v<-inf and p_v<-null
+    d_s <- 0
+    VT <- emptyset
+    for i<-0 to |V|-1
+        u* <- deleteMin(Q) //most time consuming (v units for 1 vertex, )
+        //u delete the one with min d value
+        VT <- VT union u* //add u* to the selected set
+        for every vertex u in V-VT which is adjacent to u*
+            if(d_u > d_u* + w(u*, u)) //is my current estimate of distance from vertex u greater than the distance if i go to u*(already shortest) from source and then to u? 
+                d_u <- d_u* + w(u*, u) //if so, why take my longer estimate? lets take the shorter one.
+                p_u <- u* //predecessor of u is u* since i came to u* and then went to union

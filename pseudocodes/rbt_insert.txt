@@ -1,0 +1,32 @@
+ALGORITHM RBT_INSERT(T, x)
+    TREE_INSERT(T, x) //insert into binary search tree 
+    color[x]<-RED
+    while x!=root and color[p[x]]=RED
+    do if p[x] = left(p[p[x]])
+            then y<-right(p[p[x]])
+            if color[y] = RED
+                then color[p[x]]<-BLACK
+                     color[p[p[x]]]<-RED
+                     color[y]<-BLACK
+                     x <- p[p[x]]
+            else 
+                if x = right[p[x]] //this is else { if () }
+                    then x<-p[x]
+                         LEFT_ROTATE(T, x)
+                 color[p[x]]<-BLACK
+                 color[p[p[x]]]<-RED
+                 RIGHT_ROTATE(T, p[p[x]])
+       else y<-left(p[p[x]])
+            if color[y] = RED
+                then color[p[x]] <- BLACK
+                     color[p[p[x]]] <- RED
+                     color[y] <- BLACK
+                     x <- p[p[x]] 
+            else 
+                if x = left[p[x]] //if uncle is black then do from if...
+                    then x<-p[x]
+                         RIGHT_ROTATE(T, x)
+                    color[p[x]]<-BLACK
+                    color[p[p[x]]]<-RED
+                    LEFT_ROTATE(T, p[p[x]])
+    color[root[T]]<-BLACK

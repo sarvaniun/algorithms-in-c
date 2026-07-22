@@ -1,0 +1,2 @@
+ALGORITHM knapsack(A[0...n-1])
+    //gives the 

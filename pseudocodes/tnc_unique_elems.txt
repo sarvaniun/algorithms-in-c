@@ -1,0 +1,10 @@
+ALGORITHM checkUniqueElements(A[0..n-1])
+    //checks the list if all elements are unique or if there are any duplicates after presorting
+    //Input: Unsorted list of n elements
+    //Output: Returns true if all elements are unique, else returns false
+
+    sort the list A using merge sort or quick sort (theta(n log n))
+    
+    for i<-0 to n-2 do
+        if(A[i] = A[i+1]) return false
+    return true

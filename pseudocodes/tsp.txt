@@ -1,0 +1,32 @@
+ALGORITHM TSP(A[0...n-1][0...n-1])
+    //finds the minimum cost and the minimum tour so that each of the n cities is covered exactly once with minimum cost
+    //i.e it finds the minimum hamiltionian circuit
+    //assume n>1
+    //i/p: weighted graph/ cost matrix
+    //o/p: the minimum cost
+
+    //getPermutation(P[]) takes the P array and returns true with next permutation in lexicographic order if it exists, returns false otherwise
+
+    mincost<-infinity
+    P[0...n-2] = {1,2,3,4,...,n-1} //start city and end city are fixed as 0, so the remaining cities are taken for permutation
+    //0 [perm of 1,2,3,4...n-1] 0
+    Tour[0...n] = {0}; //not necessary to init to 0, but just for clarity. it has n+1 elements since u have to cover n cities and come back to the start city, so n+1 cities
+          
+    do
+        cost<-A[0, P[0]]
+        for i<-0 to n-3
+            cost<-cost+A[P[i], P[i+1]]
+        cost<-cost+A[P[n-2], 0]
+
+        if(cost < mincost) then //for that particular permutation P, if the cost computed is less than mincost then update the new mincost as this cost
+            mincost<-cost
+            Tour[0] <- 0;
+            Tour[n] <- 0;
+            for i<-0 to n-2
+                Tour[i+1] <- P[i];
+    while(getPermutation(P))
+
+    //create a structure containing the array Tour and the cost, and name it, say myTour
+    //i'm not writing it here for now, but we do in C 
+    //if in python, we could do (Tour, mincost)
+    return myTour
